@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3 Pages in One File</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    nav a {
+      margin: 10px;
+      cursor: pointer;
+      color: blue;
+      text-decoration: underline;
+    }
+    .page {
+      display: none;
+      margin-top: 20px;
+    }
+    .active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>My Simple Website</h1>
+
+  <nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('about')">About</a>
+    <a onclick="showPage('contact')">Contact</a>
+  </nav>
+
+  <div id="home" class="page active">
+    <h2>Home Page</h2>
+    <p>Welcome to the home page!</p>
+  </div>
+
+  <div id="about" class="page">
+    <h2>About Page</h2>
+    <p>This is the about page.</p>
+  </div>
+
+  <div id="contact" class="page">
+    <h2>Contact Page</h2>
+    <p>This is the contact page.</p>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      let pages = document.querySelectorAll('.page');
+      pages.forEach(page => page.classList.remove('active'));
+
+      document.getElementById(pageId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
